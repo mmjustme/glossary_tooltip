@@ -1,0 +1,11 @@
+services:
+  glossary_tooltip.term_manager:
+    class: Drupal\glossary_tooltip\Service\GlossaryTermManager
+    arguments:
+      - '@entity_type.manager'
+      - '@entity.repository'
+
+  glossary_tooltip.text_replacer:
+    class: Drupal\glossary_tooltip\Service\GlossaryTextReplacer
+    arguments:
+      - '@string_translation'
