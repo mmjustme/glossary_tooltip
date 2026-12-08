@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - glossary_tooltip
+name: Glossary
+vid: glossary
+description: 'Terms and descriptions used for automatic content tooltips.'
+weight: 0
+new_revision: false
