@@ -1,0 +1,124 @@
+/**
+ * @file
+ * Styles for the Glossary Tooltip component.
+ */
+
+.glossary-tooltip {
+  position: relative;
+  display: inline;
+}
+
+.glossary-tooltip__trigger {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+  text-decoration: underline dotted 2px #005fcc;
+  text-underline-offset: 3px;
+  color: inherit;
+  border: none;
+  border-radius: 2px;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.glossary-tooltip__trigger:hover,
+.glossary-tooltip__trigger[aria-expanded="true"] {
+  background-color: rgba(0, 95, 204, 0.1);
+}
+
+.glossary-tooltip__trigger:focus-visible {
+  outline: 2px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.glossary-tooltip__popup {
+  position: absolute;
+  z-index: 1000;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 10px 12px;
+  transform: translateX(calc(-50% + var(--glossary-tooltip-shift, 0px)));
+  text-align: left;
+  white-space: normal;
+  color: #fff;
+  border-radius: 6px;
+  background-color: #1f2937;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.glossary-tooltip__popup[hidden] {
+  display: none;
+}
+
+/* Arrow pointing toward the trigger. */
+.glossary-tooltip__popup::before {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - var(--glossary-tooltip-shift, 0px));
+  content: "";
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #1f2937 transparent transparent;
+}
+
+/* Invisible hover bridge between trigger and popup. */
+.glossary-tooltip__popup::after {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  content: "";
+}
+
+/* Modifier applied by JS when the popup would overflow the top viewport edge. */
+.glossary-tooltip__popup--below {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+
+.glossary-tooltip__popup--below::before {
+  top: auto;
+  bottom: 100%;
+  border-width: 0 6px 6px;
+  border-color: transparent transparent #1f2937;
+}
+
+.glossary-tooltip__popup--below::after {
+  top: auto;
+  bottom: 100%;
+}
+
+.glossary-tooltip__description {
+  display: block;
+}
+
+.glossary-tooltip__read-more {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: underline;
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.glossary-tooltip__read-more:hover,
+.glossary-tooltip__read-more:focus-visible {
+  color: #dbeafe;
+}
+
+.glossary-tooltip__read-more:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}

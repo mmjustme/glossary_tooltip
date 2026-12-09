@@ -1,0 +1,9 @@
+tooltip:
+  css:
+    component:
+      css/glossary-tooltip.css: {}
+  js:
+    js/glossary-tooltip.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
